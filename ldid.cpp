@@ -2207,8 +2207,9 @@ class Signature {
             _assert(size >= 0 && buf != NULL);
             _scope({ OPENSSL_free(buf); });
 
+            const unsigned char *cursor = buf;
             X509_ATTRIBUTE *attribute(NULL);
-            _assert(d2i_X509_ATTRIBUTE(&attribute, const_cast<const unsigned char **>(&buf), size) != 0);
+            _assert(d2i_X509_ATTRIBUTE(&attribute, &cursor, size) != 0);
             _assert(attribute != NULL);
             _assert(sk_X509_ATTRIBUTE_push(attributes, attribute) != 0);
         }
